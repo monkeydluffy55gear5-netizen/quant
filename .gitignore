@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+reports/
+secrets.json
+data_store/state/
+data_store/journal/
+data_store/monitoring/
+*.egg-info/

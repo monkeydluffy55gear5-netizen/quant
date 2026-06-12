@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantmind"
+version = "0.1.0"
+description = "Research platform for systematic strategy discovery and validation on Indian F&O and global markets"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "pydantic>=2.7",
+    "typer>=0.12",
+    "pyarrow>=16.0",
+    "requests>=2.32",
+    "yfinance>=0.2.40",
+    "plotly>=5.22",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+live = ["kiteconnect>=4.2", "streamlit>=1.30"]
+
+[project.scripts]
+quantmind = "quantmind.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
